@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haberler - ONVIBES</title>
+    <meta name="description" content="Tüm kategorilerden güncel haberleri okuyun. Gündem, spor, ekonomi, teknoloji haberleri ONVIBES'te.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --red: #d2232a;
+            --dark: #2c3e50;
+            --light: #ffffff;
+            --border: #e0e0e0;
+            --surface: #f8f9fa;
+            --text: #333333;
+            --gray: #666666;
+            --green: #0a8c2f;
+            --blue: #3498db;
+            --orange: #e67e22;
+            --purple: #9b59b6;
+        }
+
+        .dark-mode {
+            --red: #ff6b6b;
+            --dark: #000000;
+            --light: #0a0a0a;
+            --border: #1a1a1a;
+            --surface: #0f0f0f;
+            --text: #e0e0e0;
+            --gray: #888888;
+            --green: #2ecc71;
+            --blue: #3498db;
+            --orange: #e67e22;
+            --purple: #9b59b6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .dark-mode body {
+            background: #000000 !important;
+            background-attachment: fixed;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        .main-menu {
+            background: var(--light);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .dark-mode .main-menu {
+            background: #0a0a0a;
+            border-bottom: 1px solid #1a1a1a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, var(--red) 0%, #b81d24 100%);
+            color: white;
+            padding: 6px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .top-bar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 0;
+            flex-shrink: 0;
+        }
+
+        .logo a {
+            text-decoration: none;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffffff, #ff6b6b, #ffffff);
+            background-size: 200% 200%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer-text 3s ease-in-out infinite;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            animation: shine 2s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer-text {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .header-link {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: white;
+            transform: translateX(-50%);
+            transition: width 0.3s;
+        }
+        
+        .header-link:hover::after {
+            width: 80%;
+        }
+
+        .header-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .header-link:hover::before {
+            left: 100%;
+        }
+
+        .header-link:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        .header-link:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .header-link i {
+            margin-right: 6px;
+            font-size: 12px;
+        }
+
+        .right-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px) rotate(20deg) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Category Filter */
+        .category-filter {
+            background: var(--light);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 60px;
+            z-index: 999;
+        }
+
+        .dark-mode .category-filter {
+            background: #0a0a0a;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .category-tab {
+            padding: 10px 20px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .category-tab {
+            background: #0f0f0f;
+            border: 1px solid #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        .category-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(210, 35, 42, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-tab:hover::before {
+            left: 100%;
+        }
+
+        .category-tab:hover {
+            border-color: var(--red);
+            color: var(--red);
+            transform: translateY(-2px);
+        }
+
+        .category-tab.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: white;
+            box-shadow: 0 4px 15px rgba(210, 35, 42, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .dark-mode .page-title {
+            color: #ffffff;
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dark-mode .page-subtitle {
+            color: #888888;
+        }
+
+        /* News Grid */
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .news-item {
+            background: var(--light);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .dark-mode .news-item {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+        }
+
+        .news-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .news-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 60%, rgba(210, 35, 42, 0.1));
+            transition: all 0.3s;
+        }
+
+        .news-item:hover .news-image::after {
+            background: linear-gradient(45deg, transparent 40%, rgba(210, 35, 42, 0.2));
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .dark-mode .news-title {
+            color: #ffffff;
+        }
+
+        .news-excerpt {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .dark-mode .news-excerpt {
+            color: #888888;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--gray);
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .dark-mode .news-meta {
+            color: #888888;
+        }
+
+        .news-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .news-author i {
+            color: var(--red);
+        }
+
+        .news-stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-item i {
+            color: var(--red);
+        }
+
+        /* Load More */
+        .load-more-container {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .load-more-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--red) 0%, #b81d24 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .load-more-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .load-more-btn:hover::before {
+            left: 100%;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(210, 35, 42, 0.4);
+        }
+
+        .load-more-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .news-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+            }
+            
+            .page-title {
+                font-size: 28px;
+            }
+            
+            .news-content {
+                padding: 20px;
+            }
+            
+            .top-bar .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .news-item {
+                margin-bottom: 15px;
+            }
+            
+            .load-more-btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-menu">
+        <div class="top-bar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-text">ONVIBES</span>
+                    </a>
+                </div>
+                
+                <div class="header-links">
+                    <a href="index.html" class="header-link">
+                        <i class="fas fa-home"></i>Ana Sayfa
+                    </a>
+                    <a href="login.html" class="header-link">
+                        <i class="fas fa-user"></i>Giriş
+                    </a>
+                    <a href="register.html" class="header-link">
+                        <i class="fas fa-user-plus"></i>Kayıt Ol
+                    </a>
+                    <a href="#" class="header-link">
+                        <i class="fas fa-video"></i>Video
+                    </a>
+                    <a href="#" class="header-link">
+                        <i class="fas fa-calendar"></i>Son Dakika
+                    </a>
+                </div>
+                
+                <div class="right-nav">
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Filter -->
+    <nav class="category-filter">
+        <div class="container">
+            <div class="category-tabs">
+                <a href="#" class="category-tab active" data-category="all">
+                    <i class="fas fa-globe"></i> Tüm Haberler
+                </a>
+                <a href="#" class="category-tab" data-category="gundem">
+                    <i class="fas fa-newspaper"></i> Gündem
+                </a>
+                <a href="#" class="category-tab" data-category="spor">
+                    <i class="fas fa-futbol"></i> Spor
+                </a>
+                <a href="#" class="category-tab" data-category="ekonomi">
+                    <i class="fas fa-chart-line"></i> Ekonomi
+                </a>
+                <a href="#" class="category-tab" data-category="teknoloji">
+                    <i class="fas fa-laptop"></i> Teknoloji
+                </a>
+                <a href="#" class="category-tab" data-category="magazin">
+                    <i class="fas fa-star"></i> Magazin
+                </a>
+                <a href="#" class="category-tab" data-category="saglik">
+                    <i class="fas fa-heartbeat"></i> Sağlık
+                </a>
+                <a href="#" class="category-tab" data-category="dunya">
+                    <i class="fas fa-globe-americas"></i> Dünya
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Tüm Haberler</h1>
+                <p class="page-subtitle">Güncel haberleri takip edin, son dakika gelişmelerini kaçırmayın</p>
+            </div>
+
+            <div class="news-container" id="newsContainer">
+                <!-- Haberler JavaScript ile yüklenecek -->
+            </div>
+
+            <div class="load-more-container">
+                <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreNews()">
+                    <i class="fas fa-plus"></i>
+                    Daha Fazla Haber Yükle
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // News data (static for demo)
+        const newsData = [
+            {
+                id: 1,
+                title: "Merkez Bankası'ndan Önemli Faiz Kararı",
+                excerpt: "Türkiye Cumhuriyet Merkez Bankası Para Politikası Kurulu bugün aldığı kararla faiz oranlarında değişiklik yaptı. Karar piyasalarda nasıl karşılandı?",
+                category: "ekonomi",
+                categoryName: "Ekonomi",
+                image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop",
+                author: "@ekonomi_editor",
+                views: 1234,
+                time: "1 saat önce",
+                date: "2024-11-23"
+            },
+            {
+                id: 2,
+                title: "Galatasaray'dan Transfer Bombası",
+                excerpt: "Sarı-kırmızılı ekip, uzun süredir takip ettiği yıldız futbolcu ile anlaşmaya vardı. Transferin detayları belli oldu.",
+                category: "spor",
+                categoryName: "Spor",
+                image: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=400&h=200&fit=crop",
+                author: "@spor_gazetesi",
+                views: 856,
+                time: "2 saat önce",
+                date: "2024-11-23"
+            },
+            {
+                id: 3,
+                title: "Yapay Zeka Alanında Çarpıcı Gelişme",
+                excerpt: "Teknoloji dünyasında büyük yankı uyandıran yeni yapay zeka teknolojisi, sektörde köklü değişikliklere neden olacak.",
+                category: "teknoloji",
+                categoryName: "Teknoloji",
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=200&fit=crop",
+                author: "@tech_news",
+                views: 643,
+                time: "3 saat önce",
+                date: "2024-11-23"
+            },
+            {
+                id: 4,
+                title: "Yeni Eğitim Reformu Mecliste",
+                excerpt: "Milli Eğitim Bakanlığı'nın hazırladığı yeni eğitim reformu tasarısı TBMM'ye sunuldu. Reform neleri içeriyor?",
+                category: "gundem",
+                categoryName: "Gündem",
+                image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&h=200&fit=crop",
+                author: "@gundem_editör",
+                views: 1100,
+                time: "4 saat önce",
+                date: "2024-11-23"
+            },
+            {
+                id: 5,
+                title: "Milli Takım'da Yeni Hedef",
+                excerpt: "A Milli Futbol Takımı, önümüzdeki maçlar için hazırlıklarını sürdürüyor. Teknik direktör yeni hedefleri açıkladı.",
+                category: "spor",
+                categoryName: "Spor",
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=200&fit=crop",
+                author: "@milli_takim",
+                views: 789,
+                time: "5 saat önce",
+                date: "2024-11-23"
+            },
+            {
+                id: 6,
+                title: "Uluslararası İlişkilerde Yeni Dönem",
+                excerpt: "Dünya siyasetinde önemli gelişmeler yaşanıyor. Ülkeler arası diplomatik temaslar hız kazandı.",
+                category: "dunya",
+                categoryName: "Dünya",
+                image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=200&fit=crop",
+                author: "@dunya_haber",
+                views: 524,
+                time: "6 saat önce",
+                date: "2024-11-23"
+            },
+            {
+                id: 7,
+                title: "Sağlık Alanında İnovatif Çözüm",
+                excerpt: "Türk bilim insanları, sağlık sektöründe devrim yaratacak yeni bir tedavi yöntemi geliştirdi.",
+                category: "saglik",
+                categoryName: "Sağlık",
+                image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop",
+                author: "@saglik_haber",
+                views: 432,
+                time: "7 saat önce",
+                date: "2024-11-23"
+            },
+            {
+                id: 8,
+                title: "Sinema Dünyasında Büyülü Gece",
+                excerpt: "Yerli sinema sektörü bu akşam prestijli bir ödül töreni ile buluştu. Kazananlar belli oldu.",
+                category: "magazin",
+                categoryName: "Magazin",
+                image: "https://images.unsplash.com/photo-1489599365701-40e518c9c9ab?w=400&h=200&fit=crop",
+                author: "@magazin_editör",
+                views: 678,
+                time: "8 saat önce",
+                date: "2024-11-23"
+            }
+        ];
+
+        let currentPage = 0;
+        const itemsPerPage = 6;
+        let currentCategory = 'all';
+
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle-btn i');
+            
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-mode');
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle-btn i');
+            
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                icon.className = 'fas fa-sun';
+            }
+        }
+
+        // Filter news by category
+        function filterNews(category) {
+            currentCategory = category;
+            currentPage = 0;
+            
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+            
+            // Clear and reload news
+            document.getElementById('newsContainer').innerHTML = '';
+            loadMoreNews();
+        }
+
+        // Load more news
+        function loadMoreNews() {
+            const container = document.getElementById('newsContainer');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            
+            // Show loading state
+            loadMoreBtn.disabled = true;
+            loadMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yükleniyor...';
+            
+            setTimeout(() => {
+                const filteredNews = currentCategory === 'all' 
+                    ? newsData 
+                    : newsData.filter(news => news.category === currentCategory);
+                
+                const startIndex = currentPage * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const newsToShow = filteredNews.slice(startIndex, endIndex);
+                
+                newsToShow.forEach((news, index) => {
+                    const newsItem = createNewsItem(news);
+                    newsItem.style.animationDelay = `${index * 0.1}s`;
+                    container.appendChild(newsItem);
+                });
+                
+                currentPage++;
+                
+                // Hide load more button if no more news
+                if (endIndex >= filteredNews.length) {
+                    loadMoreBtn.style.display = 'none';
+                } else {
+                    loadMoreBtn.disabled = false;
+                    loadMoreBtn.innerHTML = '<i class="fas fa-plus"></i> Daha Fazla Haber Yükle';
+                }
+            }, 1000);
+        }
+
+        // Create news item element
+        function createNewsItem(news) {
+            const newsItem = document.createElement('div');
+            newsItem.className = 'news-item';
+            newsItem.style.opacity = '0';
+            newsItem.style.transform = 'translateY(30px)';
+            
+            newsItem.innerHTML = `
+                <div class="news-image" style="background-image: url('${news.image}')" 
+                     onclick="window.location.href='article.html?id=${news.id}'"></div>
+                <div class="news-content">
+                    <span class="news-category">${news.categoryName}</span>
+                    <h3 class="news-title">${news.title}</h3>
+                    <p class="news-excerpt">${news.excerpt}</p>
+                    <div class="news-meta">
+                        <div class="news-author">
+                            <i class="fas fa-user"></i>
+                            <span>${news.author}</span>
+                        </div>
+                        <div class="news-stats">
+                            <div class="stat-item">
+                                <i class="far fa-eye"></i>
+                                <span>${news.views.toLocaleString()}</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="far fa-clock"></i>
+                                <span>${news.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Animate in
+            setTimeout(() => {
+                newsItem.style.transition = 'all 0.6s ease-out';
+                newsItem.style.opacity = '1';
+                newsItem.style.transform = 'translateY(0)';
+            }, 100);
+            
+            return newsItem;
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            
+            // Category tab event listeners
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    filterNews(tab.dataset.category);
+                });
+            });
+            
+            // Load initial news
+            loadMoreNews();
+            
+            console.log('%c📰 ONVIBES Haber Sayfası ✨', 
+                'color: #d2232a; font-size: 16px; font-weight: bold;');
+        });
+
+        // Scroll to top functionality
+        window.addEventListener('scroll', () => {
+            const scrollButton = document.getElementById('scrollToTop');
+            if (scrollButton) {
+                if (window.pageYOffset > 300) {
+                    scrollButton.style.display = 'block';
+                } else {
+                    scrollButton.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
